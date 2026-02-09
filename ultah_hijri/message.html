@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Pesan WhatsApp - Ulang Tahun Spesial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="message-page">
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="audio/lagu-ultah.mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <!-- Music Control -->
+    <div class="music-control">
+        <button id="music-toggle" class="music-btn" aria-label="Putar atau hentikan musik latar">
+            <i class="fas fa-music"></i>
+            <span class="sr-only">Putar/hentikan musik</span>
+        </button>
+        <button id="logout-btn" class="music-btn logout-btn" aria-label="Keluar dari website">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="sr-only">Keluar</span>
+        </button>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <header class="message-header">
+            <h1><i class="fab fa-whatsapp"></i> Kirim Pesan WhatsApp <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">Tulis pesan untuk dikirim ke WhatsApp pacarmu (085362682021)</p>
+        </header>
+        
+        <!-- Important Note -->
+        <div class="important-note">
+            <div class="note-content">
+                <h3><i class="fas fa-info-circle"></i> Perhatian Penting!</h3>
+                <p>Setelah menulis pesan, kamu akan diarahkan ke WhatsApp <strong>dari nomor kamu sendiri</strong> untuk mengirim pesan ke nomor pacarmu.</p>
+                <div class="note-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <p>Tulis pesan di formulir</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <p>Pratinjau pesan</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <p>Buka WhatsApp (dari nomor kamu)</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <p>Kirim ke <strong>085362682021</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message Form -->
+        <section class="form-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fas fa-edit"></i> Formulir Pesan</h2>
+                    <div class="whatsapp-info">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Pesan akan dikirim ke: <strong>085362682021</strong></span>
+                    </div>
+                </div>
+                
+                <form id="whatsappForm">
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="senderName">
+                                <i class="fas fa-user"></i> Nama Kamu
+                            </label>
+                            <input type="text" id="senderName" placeholder="Masukkan nama kamu" required>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="messageType">
+                                <i class="fas fa-tag"></i> Kategori Pesan
+                            </label>
+                            <select id="messageType" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="ucapan">🎉 Ucapan Ulang Tahun</option>
+                                <option value="cinta">💖 Ungkapan Cinta</option>
+                                <option value="harapan">⭐ Harapan & Doa</option>
+                                <option value="kenangan">📸 Kenangan Indah</option>
+                                <option value="terimakasih">🙏 Ucapan Terima Kasih</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messageTitle">
+                            <i class="fas fa-heading"></i> Judul Pesan
+                        </label>
+                        <input type="text" id="messageTitle" placeholder="Contoh: Kejutan Ulang Tahun untuk Cintaku" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messageText">
+                            <i class="fas fa-comment"></i> Isi Pesan
+                            <span class="char-counter" id="charCounter">0/1000</span>
+                        </label>
+                        <textarea id="messageText" rows="6" 
+                                  placeholder="Tuliskan pesan yang ingin kamu sampaikan kepada pacarmu..." 
+                                  maxlength="1000" required></textarea>
+                    </div>
+                    
+                    <!-- Quick Templates -->
+                    <div class="quick-templates">
+                        <h4><i class="fas fa-bolt"></i> Template Cepat</h4>
+                        <div class="template-grid">
+                            <button type="button" class="template-btn" data-template="birthday">
+                                <i class="fas fa-birthday-cake"></i>
+                                <span>Ucapan Ulang Tahun</span>
+                            </button>
+                            <button type="button" class="template-btn" data-template="love">
+                                <i class="fas fa-heart"></i>
+                                <span>Ungkapan Cinta</span>
+                            </button>
+                            <button type="button" class="template-btn" data-template="future">
+                                <i class="fas fa-star"></i>
+                                <span>Harapan Masa Depan</span>
+                            </button>
+                            <button type="button" class="template-btn" data-template="memory">
+                                <i class="fas fa-memory"></i>
+                                <span>Kenangan Indah</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="previewBtn" class="btn-secondary">
+                            <i class="fas fa-eye"></i> Lihat Pratinjau
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fab fa-whatsapp"></i> Buka WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-eye"></i> Pratinjau Pesan WhatsApp</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="whatsapp-simulator">
+                        <div class="whatsapp-header">
+                            <div class="contact-info">
+                                <div class="contact-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 id="previewContact">085362682021</h4>
+                                    <p>online</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-preview">
+                            <div class="message-bubble outgoing">
+                                <div class="message-content">
+                                    <strong id="previewTitle"></strong>
+                                    <p id="previewText"></p>
+                                    <div class="message-time">
+                                        <span id="previewTime"></span>
+                                        <i class="fas fa-check-double"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-info">
+                            <p><i class="fas fa-info-circle"></i> Pesan ini akan terbuka di WhatsApp dari nomor kamu sendiri</p>
+                            <p><i class="fas fa-mobile-alt"></i> Nomor tujuan: <strong>085362682021</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="editBtn">
+                        <i class="fas fa-edit"></i> Edit Pesan
+                    </button>
+                    <button type="button" class="btn-primary" id="openWhatsAppBtn">
+                        <i class="fab fa-whatsapp"></i> Buka WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success Message -->
+        <div id="successMessage" class="success-card" style="display: none;">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="success-content">
+                <h3>Pesan Siap Dikirim! 📱</h3>
+                <p>WhatsApp akan terbuka dengan pesan yang sudah disiapkan.</p>
+                <div class="instructions">
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li>WhatsApp akan terbuka di perangkat kamu</li>
+                        <li>Pastikan kamu menggunakan WhatsApp dari nomor kamu sendiri</li>
+                        <li>Nomor tujuan sudah terisi: <strong>085362682021</strong></li>
+                        <li>Tinjau pesan dan klik kirim</li>
+                    </ol>
+                </div>
+                <div id="whatsappLink" class="whatsapp-link-container"></div>
+                <button type="button" class="btn-secondary" id="closeSuccessBtn">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="page-navigation">
+            <button class="nav-btn" id="prev-btn">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </button>
+            <button class="nav-btn home-btn">
+                <i class="fas fa-home"></i> Home
+            </button>
+            <button class="nav-btn" id="next-btn">
+                Lanjut <i class="fas fa-arrow-right"></i>
+            </button>
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

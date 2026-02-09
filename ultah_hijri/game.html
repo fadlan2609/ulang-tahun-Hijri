@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Kejutan - Ulang Tahun Spesial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-page">
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="audio/lagu-ultah.mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <!-- Music Control -->
+    <div class="music-control">
+        <button id="music-toggle" class="music-btn" aria-label="Putar atau hentikan musik latar">
+            <i class="fas fa-music"></i>
+            <span class="sr-only">Putar/hentikan musik</span>
+        </button>
+        <button id="logout-btn" class="music-btn logout-btn" aria-label="Keluar dari website">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="sr-only">Keluar</span>
+        </button>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <header class="game-header">
+            <h1><i class="fas fa-gamepad"></i> Game Cinta <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">Mainkan game sederhana dan dapatkan pesan spesial!</p>
+        </header>
+        
+        <!-- Game Area -->
+        <section class="game-area">
+            <div class="game-container">
+                <div class="game-board-container">
+                    <div class="game-board">
+                        <canvas id="tetrisCanvas" width="300" height="600" aria-label="Papan permainan Tetris">
+                            Browser Anda tidak mendukung canvas. Silakan gunakan browser modern.
+                        </canvas>
+                    </div>
+                    
+                    <!-- Mobile Controller -->
+                    <div class="mobile-controller">
+                        <div class="controller-grid">
+                            <!-- Rotation and Movement -->
+                            <div class="controller-row">
+                                <button class="controller-btn move-left" aria-label="Gerak ke kiri">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span class="btn-label">Kiri</span>
+                                </button>
+                                <button class="controller-btn rotate-btn" aria-label="Putar balok">
+                                    <i class="fas fa-redo"></i>
+                                    <span class="btn-label">Putar</span>
+                                </button>
+                                <button class="controller-btn move-right" aria-label="Gerak ke kanan">
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="btn-label">Kanan</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Speed Control -->
+                            <div class="controller-row">
+                                <button class="controller-btn speed-down" aria-label="Turun cepat">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span class="btn-label">Cepat</span>
+                                </button>
+                                <button class="controller-btn hard-drop" aria-label="Jatuh langsung">
+                                    <i class="fas fa-angle-double-down"></i>
+                                    <span class="btn-label">Langsung</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Game Control -->
+                            <div class="controller-row">
+                                <button class="controller-btn pause-btn" aria-label="Jeda permainan">
+                                    <i class="fas fa-pause"></i>
+                                    <span class="btn-label">Jeda</span>
+                                </button>
+                                <button class="controller-btn restart-btn" aria-label="Mulai ulang">
+                                    <i class="fas fa-redo-alt"></i>
+                                    <span class="btn-label">Ulangi</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <div class="score-board">
+                        <h3><i class="fas fa-trophy"></i> Skor</h3>
+                        <div class="score-display">
+                            <div class="score-item">
+                                <span class="score-label">Skor</span>
+                                <span id="score" class="score-value">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Level</span>
+                                <span id="level" class="score-value">1</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Baris</span>
+                                <span id="lines" class="score-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-piece">
+                        <h3><i class="fas fa-shapes"></i> Berikutnya</h3>
+                        <canvas id="nextPieceCanvas" width="100" height="100" aria-label="Preview balok berikutnya"></canvas>
+                    </div>
+                    
+                    <div class="game-controls-info">
+                        <h3><i class="fas fa-keyboard"></i> Kontrol Desktop</h3>
+                        <ul class="controls-list">
+                            <li><kbd>← →</kbd> Gerak Kiri/Kanan</li>
+                            <li><kbd>↑</kbd> Putar Balok</li>
+                            <li><kbd>↓</kbd> Turun Cepat</li>
+                            <li><kbd>Spasi</kbd> Drop Langsung</li>
+                            <li><kbd>P</kbd> Jeda/Lanjut</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-mobile-alt"></i> Kontrol Mobile</h3>
+                        <p>Gunakan tombol controller di bawah game board</p>
+                    </div>
+                    
+                    <div class="game-buttons">
+                        <button id="startGame" class="btn-game">
+                            <i class="fas fa-play"></i> Mulai Game
+                        </button>
+                        <button id="pauseGame" class="btn-game">
+                            <i class="fas fa-pause"></i> Jeda
+                        </button>
+                        <button id="resetGame" class="btn-game">
+                            <i class="fas fa-redo"></i> Ulangi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Game Over Message -->
+        <section id="gameOverMessage" class="game-over-section" style="display: none;">
+            <div class="game-over-card">
+                <h2><i class="fas fa-heart-broken"></i> Game Over! <i class="fas fa-heart"></i></h2>
+                <div class="final-score">
+                    <p>Skor Akhir: <span id="finalScore">0</span></p>
+                    <p>Level Tertinggi: <span id="finalLevel">1</span></p>
+                </div>
+                
+                <div class="romantic-message">
+                    <h3><i class="fas fa-star"></i> Untuk Cintaku <i class="fas fa-star"></i></h3>
+                    <div class="compliment-container">
+                        <p id="complimentText">Game mungkin berakhir, tapi cintaku untukmu takkan pernah berakhir! 💖</p>
+                    </div>
+                    <div class="love-note">
+                        <p><i class="fas fa-quote-left"></i> Setiap baris yang kususun adalah kenangan indah bersamamu <i class="fas fa-quote-right"></i></p>
+                    </div>
+                </div>
+                
+                <div class="game-over-actions">
+                    <button id="playAgain" class="btn-primary">
+                        <i class="fas fa-play-circle"></i> Main Lagi
+                    </button>
+                    <button class="btn-secondary" onclick="shareScore()">
+                        <i class="fas fa-share"></i> Bagikan Skor
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Instructions -->
+        <section class="instructions">
+            <div class="instruction-card">
+                <h3><i class="fas fa-info-circle"></i> Cara Bermain</h3>
+                <p>Susun balok-balok yang jatuh untuk membentuk baris penuh. Setiap baris penuh akan memberikan poin. Game berakhir ketika balok menumpuk sampai atas.</p>
+                <div class="controls-demo">
+                    <div class="control-demo">
+                        <div class="demo-key"><kbd>↑</kbd></div>
+                        <span>Putar Balok</span>
+                    </div>
+                    <div class="control-demo">
+                        <div class="demo-key"><kbd>←</kbd></div>
+                        <span>Kiri</span>
+                    </div>
+                    <div class="control-demo">
+                        <div class="demo-key"><kbd>→</kbd></div>
+                        <span>Kanan</span>
+                    </div>
+                    <div class="control-demo">
+                        <div class="demo-key"><kbd>↓</kbd></div>
+                        <span>Cepat</span>
+                    </div>
+                </div>
+                <p class="fun-fact">💡 Setiap balok yang berhasil disusun melambangkan tantangan yang berhasil kita lewati bersama!</p>
+            </div>
+        </section>
+        
+        <!-- Navigation -->
+        <nav class="page-navigation">
+            <button class="nav-btn" id="prev-btn">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </button>
+            <button class="nav-btn home-btn">
+                <i class="fas fa-home"></i> Home
+            </button>
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

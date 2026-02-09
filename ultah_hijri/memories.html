@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kenangan Kita - Ulang Tahun Spesial</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="memories-page">
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+      <source src="audio/lagu-ultah.mp3" type="audio/mp3" />
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Music Control -->
+    <div class="music-control">
+      <button
+        id="music-toggle"
+        class="music-btn"
+        aria-label="Putar atau hentikan musik latar"
+      >
+        <i class="fas fa-music"></i>
+        <span class="sr-only">Putar/hentikan musik</span>
+      </button>
+      <button
+        id="logout-btn"
+        class="music-btn logout-btn"
+        aria-label="Keluar dari website"
+      >
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="sr-only">Keluar</span>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <header class="memories-header">
+        <h1>
+          <i class="fas fa-photo-video"></i> Album Kenangan Kita
+          <i class="fas fa-heart"></i>
+        </h1>
+        <p class="subtitle">
+          Setiap momen bersamamu adalah cerita terindah dalam hidupku
+        </p>
+      </header>
+
+      <!-- Gallery Section -->
+      <section class="gallery-section">
+        <div class="gallery-grid">
+          <!-- Memory 1 -->
+          <div class="memory-card">
+            <div class="memory-image">
+              <img
+                src="img/kenangan-1.jpeg"
+                alt="Momen pertama kita bertemu di kafe"
+              />
+              <div class="memory-overlay">
+                <div class="memory-date">17 Desember 2025</div>
+              </div>
+            </div>
+            <div class="memory-content">
+              <h3>Pertemuan Pertama</h3>
+              <p>
+                Hari dimana takdir mempertemukan kita di sudut kafe yang tenang.
+                Senyummu membuat hatiku berdebar untuk pertama kalinya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Memory 2 -->
+          <div class="memory-card">
+            <div class="memory-image">
+              <img
+                src="img/kenangan-2.jpeg"
+                alt="Foto Pertemuan ke-2 Seblak Date"
+              />
+              <div class="memory-overlay">
+                <div class="memory-date">24 Desember 2025</div>
+              </div>
+            </div>
+            <div class="memory-content">
+              <h3>Matahari Terbenam Bersama</h3>
+              <p>
+                Di suatu jalan dengan langit jingga, kita berjanji akan selalu
+                bersama. Saat itu aku tahu, kamu adalah orang yang tepat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Memory 3 -->
+          <div class="memory-card">
+            <div class="memory-image">
+              <img
+                src="img/kenangan-3.jpeg"
+                alt="Menikmati Pergantian Tahun Baru Bersama"
+              />
+              <div class="memory-overlay">
+                <div class="memory-date">31 Desember 2025</div>
+              </div>
+            </div>
+            <div class="memory-content">
+              <h3>Pergantian Tahun Baru</h3>
+              <p>
+                Menikmati pergantian tahun baru bersama, dengan harapan dan
+                impian baru untuk tahun yang akan datang.
+              </p>
+            </div>
+          </div>
+
+<!-- Memory 4 -->
+<div class="memory-card">
+  <div class="memory-image">
+    <video class="memory-video" autoplay loop muted playsinline webkit-playsinline>
+      <source src="vid/kenangan-4.mp4" type="video/mp4">
+      <source src="vid/kenangan-4.webm" type="video/webm">
+      Browser Anda tidak mendukung tag video.
+    </video>
+    <div class="memory-overlay">
+      <div class="memory-date">15 Januari 2026</div>
+    </div>
+  </div>
+  <div class="memory-content">
+    <h3>Senyum Tersempurna</h3>
+    <p>
+      Setiap kali kamu tersenyum, dunia terasa lebih cerah. Aku
+      bersyukur bisa menjadi alasan di balik senyumanmu.
+    </p>
+  </div>
+</div>
+
+<!-- Memory 5 -->
+<div class="memory-card">
+  <div class="memory-image">
+    <video class="memory-video" autoplay loop muted playsinline webkit-playsinline>
+      <source src="vid/kenangan-5.mp4" type="video/mp4">
+      <source src="vid/kenangan-5.webm" type="video/webm">
+      Browser Anda tidak mendukung tag video.
+    </video>
+    <div class="memory-overlay">
+      <div class="memory-date">01 Januari 2026</div>
+    </div>
+  </div>
+  <div class="memory-content">
+    <h3>Malam penuh makna</h3>
+    <p>
+      Malam yang indah dan penuh makna, di mana kita saling berbagi
+      impian dan janji untuk masa depan.
+    </p>
+  </div>
+</div>
+
+<!-- Memory 6 -->
+<div class="memory-card">
+  <div class="memory-image">
+    <video class="memory-video" autoplay loop muted playsinline webkit-playsinline>
+      <source src="vid/kenangan-6.mp4" type="video/mp4">
+      <source src="vid/kenangan-6.webm" type="video/webm">
+      Browser Anda tidak mendukung tag video.
+    </video>
+    <div class="memory-overlay">
+      <div class="memory-date">11 Februari 2026</div>
+    </div>
+  </div>
+  <div class="memory-content">
+    <h3>Ketemuan Kerumah Pertama</h3>
+    <p>
+      Hari yang tak terlupakan saat aku mengunjungi rumahmu untuk
+      pertama kali. Setiap detik bersamamu adalah kebahagiaan.
+    </p>
+  </div>
+</div>
+      </section>
+
+      <!-- Memory Counter -->
+      <div class="memory-counter">
+        <p>
+          <i class="fas fa-images"></i>
+          <span id="memory-count">6</span> Kenangan Indah dan Masih Terus
+          Bertambah
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="page-navigation">
+        <button
+          class="nav-btn"
+          id="prev-btn"
+          aria-label="Kembali ke halaman ulang tahun"
+        >
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+        <button class="nav-btn home-btn" aria-label="Kembali ke halaman awal">
+          <i class="fas fa-home"></i> Home
+        </button>
+        <button
+          class="nav-btn"
+          id="next-btn"
+          aria-label="Lanjut ke halaman pesan"
+        >
+          Lanjut <i class="fas fa-arrow-right"></i>
+        </button>
+      </nav>
+
+      <!-- Hearts Animation -->
+      <div class="hearts-animation" aria-hidden="true"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

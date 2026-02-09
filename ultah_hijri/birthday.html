@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun Sayang!</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="birthday-page">
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+      <source src="audio/lagu-ultah.mp3" type="audio/mp3" />
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Music Control -->
+    <div class="music-control">
+      <button
+        id="music-toggle"
+        class="music-btn"
+        aria-label="Putar atau hentikan musik latar"
+      >
+        <i class="fas fa-music"></i>
+        <span class="sr-only">Putar/hentikan musik</span>
+      </button>
+      <button
+        id="logout-btn"
+        class="music-btn logout-btn"
+        aria-label="Keluar dari website"
+      >
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="sr-only">Keluar</span>
+      </button>
+    </div>
+
+    <!-- Modal Izin Microphone -->
+    <div id="mic-modal" class="mic-modal" style="display: none">
+      <div class="mic-modal-content">
+        <div class="mic-modal-icon">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <h3>Izinkan Akses Microphone</h3>
+        <p>
+          Untuk meniup lilin dan membaca pesan rahasia, izinkan akses ke
+          microphone Anda. Kami hanya akan menggunakan suara Anda untuk
+          mendeteksi tiupan.
+        </p>
+        <div class="mic-modal-buttons">
+          <button id="allow-mic" class="btn-primary">
+            <i class="fas fa-check"></i> Izinkan
+          </button>
+          <button id="skip-mic" class="btn-secondary">
+            <i class="fas fa-times"></i> Lewati
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <header class="birthday-header">
+        <h1>
+          <i class="fas fa-birthday-cake"></i> Selamat Ulang Tahun!
+          <i class="fas fa-birthday-cake"></i>
+        </h1>
+        <div class="age-display">
+          <span class="age-number">20</span>
+          <p class="age-text">Tahun Penuh Cinta dan Kebahagiaan</p>
+        </div>
+      </header>
+
+      <!-- Cake Section -->
+      <section class="cake-section">
+        <div class="cake-container">
+          <div class="cake">
+            <div class="cake-bottom"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-top"></div>
+
+            <!-- Candles -->
+            <div class="candles">
+              <div class="candle">
+                <div class="flame" data-candle="1"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-candle="2"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-candle="3"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-candle="4"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-candle="5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blow Control Section -->
+        <div class="blow-control-section">
+          <button id="blow-button" class="blow-btn">
+            <i class="fas fa-wind"></i> Tekan untuk Meniup Lilin
+          </button>
+
+          <div class="blow-status">
+            <div id="mic-status" class="status-item">
+              <i class="fas fa-microphone-slash"></i>
+              <span>Microphone belum diaktifkan</span>
+            </div>
+            <div
+              id="blow-instruction"
+              class="status-item"
+              style="display: none"
+            >
+              <i class="fas fa-volume-up"></i>
+              <span>Tiup ke microphone sekarang!</span>
+            </div>
+            <div id="blow-result" class="status-item" style="display: none">
+              <i class="fas fa-check"></i>
+              <span id="result-text"></span>
+            </div>
+          </div>
+
+          <div class="candle-counter">
+            <div class="counter-display">
+              <span id="candles-lit">5</span> / 5
+            </div>
+            <p class="counter-label">Lilin yang masih menyala</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Birthday Message - Awalnya Blur -->
+      <section class="message-section">
+        <div class="message-card blur-overlay" id="blurred-message">
+          <div class="blur-content">
+            <h2>
+              <i class="fas fa-lock"></i> Pesan Terkunci
+              <i class="fas fa-lock"></i>
+            </h2>
+            <div class="blur-message">
+              <p>
+                <i class="fas fa-key"></i> Pesan rahasia ini masih terkunci...
+              </p>
+              <p>
+                <i class="fas fa-birthday-cake"></i> Tiup semua lilin untuk
+                membuka pesan spesial!
+              </p>
+              <div class="lock-icon">
+                <i class="fas fa-lock fa-3x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pesan Asli (Tersembunyi) -->
+        <div class="message-card" id="real-message" style="display: none">
+          <h2>
+            <i class="fas fa-heart"></i> Untuk Cintaku Tersayang
+            <i class="fas fa-heart"></i>
+          </h2>
+          <div class="message-content">
+            <p>
+              Selamat ulang tahun yang ke-20, sayangku! hijriani fadhila ningrum
+              💕
+            </p>
+            <p>
+              Di hari spesialmu ini, aku ingin mengucapkan terima kasih telah
+              menjadi bagian terindah dalam hidupku. Setiap detik bersamamu
+              adalah anugerah yang tak ternilai.
+            </p>
+            <p>
+              Semoga di usia yang baru ini, semua impian dan harapanmu menjadi
+              kenyataan. Aku akan selalu ada di sampingmu, melalui suka dan
+              duka, dalam setiap langkah perjalanan hidup kita.
+            </p>
+            <p>
+              Kamu adalah matahari di pagi hari, rembulan di malam hari, dan
+              bintang-bintang di langit hidupku. Terima kasih telah membuat
+              setiap hari terasa spesial.
+            </p>
+            <p>
+              Di hari ulang tahunmu yang ke-20 ini, aku ingin mengungkapkan
+              betapa beruntungnya aku memilikimu. Kamu adalah anugerah terindah
+              yang pernah diberikan Tuhan padaku.
+            </p>
+            <p>
+              Mas berjanji akan selalu menjadi pelindungmu, teman terbaikmu, dan
+              cinta sejatimu. Mari kita lanjutkan perjalanan indah ini
+              bersama-sama, membuat lebih banyak kenangan manis, dan tumbuh
+              bersama dalam cinta.<br /><br />
+              Selamat ulang tahun, cintaku! Semoga tahun ini membawa lebih
+              banyak kebahagiaan, kesuksesan, dan cinta untuk kita berdua.
+            </p>
+
+            <div class="signature">
+              <p>Dengan cinta yang tak terhingga,</p>
+              <p class="signature-name">Mas Fadlan 💖</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="page-navigation">
+        <button
+          class="nav-btn"
+          id="prev-btn"
+          aria-label="Kembali ke halaman sebelumnya"
+        >
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+        <button class="nav-btn home-btn" aria-label="Kembali ke halaman awal">
+          <i class="fas fa-home"></i> Home
+        </button>
+        <button
+          class="nav-btn"
+          id="next-btn"
+          aria-label="Lanjut ke halaman berikutnya"
+        >
+          Lanjut <i class="fas fa-arrow-right"></i>
+        </button>
+      </nav>
+
+      <!-- Balloons Animation -->
+      <div class="balloon-animation" aria-hidden="true">
+        <div class="balloon-anim"></div>
+        <div class="balloon-anim"></div>
+        <div class="balloon-anim"></div>
+        <div class="balloon-anim"></div>
+        <div class="balloon-anim"></div>
+      </div>
+
+      <!-- Confetti Effect -->
+      <div class="confetti-container" aria-hidden="true"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="blow-candles.js"></script>
+  </body>
+</html>
